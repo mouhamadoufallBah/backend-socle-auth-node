@@ -23,7 +23,7 @@ export const UserController = {
     )
   },
 
-  async index(request: Request, response: Response) {
+  async index(request: Request, response: Response) {    
     const query = request.validated?.query as {
       page: number
       per_page: number

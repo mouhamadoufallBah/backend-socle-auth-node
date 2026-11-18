@@ -17,7 +17,12 @@ declare global {
         emailVerifiedAt: Date | null
       },
     }
+
+    interface Response{
+      Location: string,
+    }
   }
+
 }
 
 export {}

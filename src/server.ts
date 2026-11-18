@@ -11,7 +11,7 @@ async function bootstrap(): Promise<void> {
   const server = createServer(app)
   server.listen(env.PORT, () => {
     logger.info(
-      { port: env.PORT, docs: `${env.APP_URL}/api/docs` },
+      { port: env.PORT, docs: `${env.APP_URL}/api/docs version: ${env.APP_VERSION}` },
       'Cours-Alygne Auth API démarrée.',
     )
   })

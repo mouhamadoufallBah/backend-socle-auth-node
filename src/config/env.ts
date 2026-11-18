@@ -53,6 +53,7 @@ const envSchema = z.object({
   AUTH_EXPOSE_DEBUG_TOKENS: booleanString,
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(600),
+  APP_VERSION: z.string().regex(/[0-9].[0-9].[0-9]/)  
 })
 
 const parsed = envSchema.safeParse(process.env)

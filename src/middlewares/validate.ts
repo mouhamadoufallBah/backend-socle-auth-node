@@ -3,9 +3,9 @@ import type { ZodType } from 'zod'
 import { ValidationError } from '../shared/errors.js'
 
 function validationMiddleware(target: 'body' | 'params' | 'query', schema: ZodType): RequestHandler {
-  return (request, _response, next) => {
+  return (request, _response, next) => {      
     const result = schema.safeParse(request[target])
-    if (!result.success) {
+    if (!result.success) {      
       return next(new ValidationError(result.error.flatten()))
     }
     request.validated = { ...request.validated, [target]: result.data }
