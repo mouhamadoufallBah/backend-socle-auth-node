@@ -18,6 +18,8 @@ import { userRouter } from './modules/users/user.routes.js'
 import { asyncHandler } from './shared/async-handler.js'
 import { sendSuccess } from './shared/api-response.js'
 import { courseRoute } from './modules/courses/course.route.js'
+import { moduleRoute } from './modules/module/module.route.js'
+import { courseTestRoute } from './modules/courses/course.test.route.js'
 
 initializeModels()
 
@@ -57,6 +59,8 @@ app.use('/api/auth', authRouter)
 app.use('/api/users', userRouter)
 app.use('/api/demo', demoRouter)
 app.use('/api/courses', courseRoute)
+app.use('/test/courses', courseTestRoute)
+courseRoute.use('/api/course/{id}', moduleRoute)
 
 app.use(notFound)
 app.use(errorHandler)

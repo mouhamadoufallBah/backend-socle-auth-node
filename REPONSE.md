@@ -84,3 +84,6 @@ env.ts, env.exemple et server.ts
 
     migration -> seeder -> model -> database/model -> schema -> repository -> service -> 
     controller -> route -> app
+
+
+endpoint qui commence par /test/courses  qui affiche l'ensembe des cours avec pagination la route ne neccesite pas d'authentification par defaut chaque page doit avoir 2 items

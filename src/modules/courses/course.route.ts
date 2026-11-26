@@ -103,10 +103,10 @@ courseRoute.post(
   asyncHandler(CourseController.publish),
 )
 
-courseRoute.post(
-  '/:id/modules',
-  addModuleLimiter,
-  validateParams(courseIdParamsSchema),
-  validateBody(createModuleSchema),
-  asyncHandler(CourseController.addModule),
-)
+// courseRoute.post(
+//   '/:id/modules',
+//   addModuleLimiter,
+//   validateParams(courseIdParamsSchema),
+//   validateBody(createModuleSchema),
+//   asyncHandler(CourseController.addModule),
+// )

@@ -11,7 +11,7 @@ export const createCourseSchema = z.object({
 
 export const listCoursesSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  per_page: z.coerce.number().int().min(1).max(100).default(20),
+  per_page: z.coerce.number().int().min(1).max(100).default(2),
   search: z.string().trim().max(100).optional(),
 });
 

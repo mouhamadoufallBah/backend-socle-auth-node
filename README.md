@@ -89,3 +89,5 @@ Le store des limiteurs est en mémoire, ce qui convient à l’atelier et à une
 Avant un déploiement horizontal, utilisez un store partagé comme Redis. Pour une plateforme
 critique, regroupez aussi les mutations multi-tables dans des transactions MySQL et livrez les
 e-mails via une outbox persistante.
+
+
