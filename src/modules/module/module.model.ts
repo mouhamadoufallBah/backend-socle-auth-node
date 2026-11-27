@@ -54,6 +54,7 @@ export class Module extends Model<
       position: this.position,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,
+      lessons: this.lessons
     };
   }
 }

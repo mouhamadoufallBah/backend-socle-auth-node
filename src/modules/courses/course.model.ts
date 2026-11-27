@@ -21,6 +21,7 @@ export class Course extends Model<InferAttributes<Course>, InferCreationAttribut
     declare deletedAt: CreationOptional<Date | null>;
     declare createdAt: CreationOptional<Date>
     declare updatedAt: CreationOptional<Date>
+    
 
     declare modules?: NonAttribute<Module[]>
     declare enrollments?: NonAttribute<Enrollment[]>
@@ -59,6 +60,7 @@ export class Course extends Model<InferAttributes<Course>, InferCreationAttribut
             deletedAt: this.deletedAt,
             createdAt: this.createdAt,
             updatedAt: this.updatedAt,
+            modules: this.modules
         }
     }
 

@@ -38,6 +38,7 @@ export class CourseServive{
             per_page: input.perPage,
             total: result.count,
             total_pages: Math.ceil(result.count / input.perPage),
+            categoryId: input.categoryId
           },
         }
     }
@@ -134,7 +135,6 @@ export class CourseServive{
     return lesson.toSafeJSON()
   }
 
-// -----
   async enrollSelf(courseId: number, userId: string) {
     const course = await this._course.findById(courseId)
     if (!course) throw new NotFoundError('Cours introuvable.')

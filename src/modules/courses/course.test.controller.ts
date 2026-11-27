@@ -11,11 +11,13 @@ export const CourseController = {
       page: number
       per_page: number
       search?: string
+      categoryId: number
     }
 
     const result = await service.list({
       page: query.page,
       perPage: query.per_page,
+      categoryId: query.categoryId,
       ...(query.search ? { search: query.search } : {}),
 
     });

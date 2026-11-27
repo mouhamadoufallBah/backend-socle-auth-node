@@ -1,10 +1,14 @@
 import { Op, WhereOptions } from "sequelize";
 import { Course } from "./course.model.js";
 
+import { Lesson } from "../lessons/lesson.model.js";
+import { Module } from "../module/module.model.js";
+
 export interface ListCoursesInput {
   page: number
   perPage: number
   search?: string
+  categoryId?: number
 }
 
 export interface CreateCourseRecord {
@@ -42,14 +46,17 @@ export interface ICourseRepository {
 export class CourseRepository implements ICourseRepository {
 
   async list(input: ListCoursesInput): Promise<{ rows: Course[]; count: number; }> {
+    console.log("Filtre reçu :", input);
     const where: WhereOptions = {
-      ...(input.search ?
-        {
-          [Op.or]: [
-            { titre: { [Op.like]: `%${input.search}%` } },
-          ],
-        }
-        : {}),
+      ...(input.search ? {
+        [Op.or]: [
+          { titre: { [Op.like]: `%${input.search}%` } }
+        ],
+      } : {}),
+
+     ...(input.categoryId ? {
+      categoryId: input.categoryId
+    } : {}),
     };
 
     return await Course.findAndCountAll({
@@ -57,6 +64,20 @@ export class CourseRepository implements ICourseRepository {
       limit: input.perPage,
       offset: (input.page - 1) * input.perPage,
       order: [['createdAt', 'DESC']],
+      include: [
+        {
+          model: Module,
+          as: 'modules',
+          attributes: ['id', 'titre', 'position', 'is_free'],
+          include: [
+            {
+              model: Lesson,
+              as: 'lessons',
+              attributes: ['id', 'titre', 'duree', 'position']
+            },
+          ]
+        }
+      ],
     });
   }
 
@@ -65,7 +86,22 @@ export class CourseRepository implements ICourseRepository {
   }
 
   async findById(id: number): Promise<Course | null> {
-    return await Course.findByPk(id)
+    return await Course.findByPk(id, {
+      include: [
+        {
+          model: Module,
+          as: 'modules',
+          attributes: ['id', 'titre', 'position', 'is_free'],
+          include: [
+            {
+              model: Lesson,
+              as: 'lessons',
+              attributes: ['id', 'titre', 'duree', 'position']
+            },
+          ]
+        }
+      ],
+    })
   }
 
   async update(id: number, data: UpdateCourseRecord): Promise<Course | null> {
