@@ -9,3 +9,21 @@ export const createLiveSchema = z.object({
 export const liveSessionIdParamsSchema = z.object({
   sessionId: z.coerce.number().int().positive(),
 });
+
+export const liveSlugParamsSchema = z.object({
+  slug: z.string().min(1),
+});
+
+export const joinLiveSchema = z.object({
+  nom: z.string().min(2).max(100),
+  email: z.string().email(),
+});
+
+export const admitParticipantParamsSchema = z.object({
+  sessionId: z.coerce.number().int().positive(),
+  participantId: z.coerce.number().int().positive(),
+});
+
+export const participantTokenSchema = z.object({
+  ticket: z.string().uuid(),
+});
