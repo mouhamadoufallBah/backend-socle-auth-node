@@ -797,7 +797,7 @@ export const openApiDocument = {
         },
       },
     },
-    '/enrollments/me': {
+    '/courses/enrollments/me': {
       get: {
         ...secured,
         tags: ['Enrollments'],

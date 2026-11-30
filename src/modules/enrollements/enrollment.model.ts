@@ -33,7 +33,7 @@ export class Enrollment extends Model<
         id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
         courseId: { type: DataTypes.INTEGER, allowNull: false, field: 'course_id' },
         userId: { type: DataTypes.UUID, allowNull: false, field: 'user_id' },
-        enrolledAt: { type: DataTypes.DATE, allowNull: false, field: 'enrolled_at' },
+        enrolledAt: { type: DataTypes.DATE, allowNull: false, field: 'enrolled_at', defaultValue: DataTypes.NOW, },
         deletedAt: { type: DataTypes.DATE, allowNull: true, field: 'deleted_at' },
         createdAt: { type: DataTypes.DATE, allowNull: false, field: 'created_at' },
         updatedAt: { type: DataTypes.DATE, allowNull: false, field: 'updated_at' },

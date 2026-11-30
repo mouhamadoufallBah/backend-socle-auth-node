@@ -81,4 +81,29 @@ export const CourseController = {
     const result = await service.addLesson(moduleId, userId, body)
     return sendSuccess(response, result, 201)
   },
+
+    async enroll(request: Request, response: Response) {
+    const { id } = request.validated?.params as { id: number };
+    const userId = request.auth!.userId;
+
+    const result = await service.enrollSelf(id, userId);
+    return sendSuccess(response, result, 201);
+  },
+
+  async myEnrollments(request: Request, response: Response) {
+    const userId = request.auth!.userId;
+    
+    const result = await service.listMyEnrollments(userId);
+    return sendSuccess(response, result);
+  },
+
+  async updateProgress(request: Request, response: Response) {
+    const { enrollmentId } = request.validated?.params as { enrollmentId: number };
+    const { lessonId } = request.validated?.params as { lessonId: number }; // Si tu le passes dans l'URL
+    const { isCompleted } = request.validated?.body as { isCompleted: boolean };
+    const userId = request.auth!.userId;
+
+    const result = await service.updateProgress(enrollmentId, lessonId, userId, isCompleted);
+    return sendSuccess(response, result);
+  },
 }

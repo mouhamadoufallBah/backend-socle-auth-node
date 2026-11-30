@@ -54,9 +54,13 @@ export class CourseRepository implements ICourseRepository {
         ],
       } : {}),
 
-     ...(input.categoryId ? {
-      categoryId: input.categoryId
-    } : {}),
+      ...(input.categoryId ? {
+        categoryId: input.categoryId
+      } : {}),
+
+      publishAt: {
+        [Op.ne]: null
+      }
     };
 
     return await Course.findAndCountAll({
@@ -64,6 +68,7 @@ export class CourseRepository implements ICourseRepository {
       limit: input.perPage,
       offset: (input.page - 1) * input.perPage,
       order: [['createdAt', 'DESC']],
+      distinct: true,
       include: [
         {
           model: Module,

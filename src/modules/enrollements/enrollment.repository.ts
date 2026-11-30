@@ -68,7 +68,6 @@ export class EnrollmentRepository implements IEnrollmentRepository {
           attributes: ['id', 'name', 'email', 'avatarUrl'] // Ajuste selon tes colonnes User
         }
       ],
-      // Obligatoire pour pouvoir filtrer sur les colonnes jointes ($user.name$)
       subQuery: false, 
       distinct: true,
     })

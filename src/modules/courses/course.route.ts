@@ -56,6 +56,19 @@ courseRoute.get(
 )
 
 courseRoute.post(
+  '/:id/enroll',
+  authenticate,
+  validateParams(courseIdParamsSchema),
+  asyncHandler(CourseController.enroll)
+)
+
+courseRoute.get(
+  '/enrollments/me',
+  authenticate,
+  asyncHandler(CourseController.myEnrollments)
+)
+
+courseRoute.post(
   '/modules/:moduleId/lessons',
   authenticate,
   authorize('teacher'),

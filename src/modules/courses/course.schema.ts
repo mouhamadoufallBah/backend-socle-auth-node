@@ -11,7 +11,7 @@ export const createCourseSchema = z.object({
 
 export const listCoursesSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  per_page: z.coerce.number().int().min(1).max(100).default(2),
+  per_page: z.coerce.number().int().min(1).max(100).default(8),
   search: z.string().trim().max(100).optional(),
   categoryId: z.coerce.number().int().min(1).max(100).optional()
 });
@@ -38,3 +38,11 @@ export const createLessonSchema = z.object({
 })
 
 export const moduleIdParamsSchema = z.object({ moduleId: z.coerce.number().int().positive() })
+
+export const enrollmentIdParamsSchema = z.object({
+  enrollmentId: z.coerce.number().int().positive()
+});
+
+export const updateProgressSchema = z.object({
+  isCompleted: z.boolean()
+});
