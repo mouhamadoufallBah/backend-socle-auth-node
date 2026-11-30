@@ -5,6 +5,8 @@ import { Course } from '../modules/courses/course.model.js'
 import { Enrollment } from '../modules/enrollements/enrollment.model.js'
 import { LessonProgress } from '../modules/lesson-progress/lesson-progress.model.js'
 import { Lesson } from '../modules/lessons/lesson.model.js'
+import { LiveParticipant } from '../modules/lives/live-participant.model.js'
+import { Live } from '../modules/lives/live.model.js'
 import { Module } from '../modules/module/module.model.js'
 import { User } from '../modules/users/user.model.js'
 import { sequelize } from './sequelize.js'
@@ -89,6 +91,20 @@ export function initializeModels(): void {
   LessonProgress.belongsTo(Lesson, { foreignKey: 'lessonId', as: 'lesson' })
 
   initialized = true
+
+
+
+  // Init des modèles Lives
+  Live.initModel(sequelize);
+  LiveParticipant.initModel(sequelize);
+
+  // Associations
+  Live.hasMany(LiveParticipant, { foreignKey: 'liveId', as: 'participants' });
+  LiveParticipant.belongsTo(Live, { foreignKey: 'liveId', as: 'live' });
+
+  // Si tu as déjà Course et User :
+  Live.belongsTo(Course, { foreignKey: 'courseId', as: 'course' });
+  Live.belongsTo(User, { foreignKey: 'teacherId', as: 'teacher' });
 }
 
 export const Models = {
@@ -101,4 +117,6 @@ export const Models = {
   Lesson,
   Enrollment,
   LessonProgress,
+  Live,
+  LiveParticipant
 }
