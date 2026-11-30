@@ -20,6 +20,7 @@ import { sendSuccess } from './shared/api-response.js'
 import { courseRoute } from './modules/courses/course.route.js'
 import { moduleRoute } from './modules/module/module.route.js'
 import { courseTestRoute } from './modules/courses/course.test.route.js'
+import { liveRoute } from './modules/lives/live.routes.js'
 
 initializeModels()
 
@@ -61,6 +62,7 @@ app.use('/api/demo', demoRouter)
 app.use('/api/courses', courseRoute)
 app.use('/test/courses', courseTestRoute)
 courseRoute.use('/api/course/{id}', moduleRoute)
+app.use("/api/lives", liveRoute)
 
 app.use(notFound)
 app.use(errorHandler)

@@ -35,7 +35,7 @@ export const openApiDocument = {
     { name: 'Authorization demos' },
     { name: "Courses", description: "Cours, Modules, Lessons" },
     { name: 'Enrollments' },
-
+    { name: 'Lives', description: 'Planification, accès et modération des cours en direct' },
   ],
   components: {
     securitySchemes: {
@@ -326,6 +326,54 @@ export const openApiDocument = {
           lessonId: { type: 'integer', example: 5 },
           isCompleted: { type: 'boolean', example: true },
           completedAt: { type: ['string', 'null'], format: 'date-time' },
+        },
+      },
+      Live: {
+        type: 'object',
+        properties: {
+          id: { type: 'integer', example: 1 },
+          courseId: { type: 'integer', example: 12 },
+          teacherId: { type: 'string', format: 'uuid' },
+          titre: { type: 'string', example: 'Live de présentation' },
+          slug: { type: 'string', example: 'live-de-presentation-12345' },
+          scheduledAt: { type: 'string', format: 'date-time' },
+          startedAt: { type: ['string', 'null'], format: 'date-time' },
+          endedAt: { type: ['string', 'null'], format: 'date-time' },
+          status: { type: 'string', enum: ['scheduled', 'live', 'ended'] },
+          roomName: { type: 'string', example: 'live-12-12345' },
+          createdAt: { type: 'string', format: 'date-time' },
+          updatedAt: { type: 'string', format: 'date-time' },
+        },
+      },
+      CreateLiveInput: {
+        type: 'object',
+        required: ['courseId', 'titre', 'scheduledAt'],
+        properties: {
+          courseId: { type: 'integer', example: 12 },
+          titre: { type: 'string', example: 'Live de présentation' },
+          scheduledAt: { type: 'string', format: 'date-time', example: '2026-12-01T14:00:00.000Z' },
+        },
+      },
+      JoinLiveInput: {
+        type: 'object',
+        required: ['nom', 'email'],
+        properties: {
+          nom: { type: 'string', example: 'Jean Dupont' },
+          email: { type: 'string', format: 'email', example: 'jean@example.com' },
+        },
+      },
+      LiveTokenInput: {
+        type: 'object',
+        required: ['ticket'],
+        properties: {
+          ticket: { type: 'string', example: 'uuid-ticket-1234' },
+        },
+      },
+      PresentationRequestInput: {
+        type: 'object',
+        required: ['ticket'],
+        properties: {
+          ticket: { type: 'string', example: 'uuid-ticket-1234' },
         },
       },
     },
@@ -835,6 +883,99 @@ export const openApiDocument = {
           },
           '403': error('Cette inscription ne vous appartient pas'),
           '404': error('Inscription ou leçon introuvable'),
+        },
+      },
+    },
+    '/lives': {
+      post: {
+        ...secured,
+        tags: ['Lives'],
+        operationId: 'createLive',
+        summary: 'Planifie un live',
+        requestBody: body('CreateLiveInput'),
+        responses: {
+          '201': {
+            description: 'Live planifié avec succès',
+            ...json({ $ref: '#/components/schemas/Live' }),
+          },
+          '400': error('Données invalides'),
+          '403': error('Non propriétaire du cours'),
+          '404': error('Cours introuvable'),
+        },
+      },
+    },
+    '/lives/public/{slug}/join': {
+      post: {
+        tags: ['Lives'],
+        operationId: 'joinPublicLive',
+        summary: 'Inscrit un invité par nom et email',
+        parameters: [
+          { name: 'slug', in: 'path', required: true, schema: { type: 'string' } },
+        ],
+        requestBody: body('JoinLiveInput'),
+        responses: {
+          '201': { description: 'Inscription en salle d\'attente réussie, renvoie le ticket' },
+          '400': error('Données invalides'),
+          '404': error('Live introuvable'),
+        },
+      },
+    },
+    '/lives/{sessionId}/start': {
+      post: {
+        ...secured,
+        tags: ['Lives'],
+        operationId: 'startLive',
+        summary: 'Démarre la salle LiveKit',
+        parameters: [
+          { name: 'sessionId', in: 'path', required: true, schema: { type: 'integer' } },
+        ],
+        responses: {
+          '200': { description: 'Live démarré, renvoie le token Admin et l\'URL LiveKit' },
+          '403': error('Vous n\'êtes pas le créateur de ce live'),
+          '404': error('Live introuvable'),
+        },
+      },
+    },
+    '/lives/{sessionId}/participants/{participantId}/admit': {
+      post: {
+        ...secured,
+        tags: ['Lives'],
+        operationId: 'admitParticipant',
+        summary: 'Accepte un participant en salle d\'attente',
+        parameters: [
+          { name: 'sessionId', in: 'path', required: true, schema: { type: 'integer' } },
+          { name: 'participantId', in: 'path', required: true, schema: { type: 'integer' } },
+        ],
+        responses: {
+          '200': { description: 'Participant admis avec succès' },
+          '403': error('Accès refusé'),
+          '404': error('Live ou participant introuvable'),
+        },
+      },
+    },
+    '/lives/participant/token': {
+      post: {
+        tags: ['Lives'],
+        operationId: 'getParticipantToken',
+        summary: 'Échange un ticket admis contre un jeton LiveKit court',
+        requestBody: body('LiveTokenInput'),
+        responses: {
+          '200': { description: 'Token LiveKit généré avec succès' },
+          '400': error('Ticket invalide'),
+          '403': error('Vous n\'êtes pas encore admis'),
+        },
+      },
+    },
+    '/lives/participant/presentation-requests': {
+      post: {
+        ...secured,
+        tags: ['Lives'],
+        operationId: 'requestPresentation',
+        summary: 'Demande la permission de présenter son écran',
+        requestBody: body('PresentationRequestInput'),
+        responses: {
+          '200': { description: 'Demande envoyée au professeur' },
+          '400': error('Ticket invalide'),
         },
       },
     },
